@@ -1,0 +1,267 @@
+import os
+import csv
+import time
+from datetime import datetime
+import warnings
+import ansys.fluent.core as pyfluent
+
+warnings.filterwarnings("ignore", category=DeprecationWarning)
+warnings.filterwarnings("ignore", category=FutureWarning)
+warnings.filterwarnings("ignore", module="ansys.fluent.*")
+
+# ==============================================================================
+# CONFIGURAÇÃO DOS DIRETÓRIOS
+# ==============================================================================
+MESH_INPUT_DIR = r"Z:\ANSYS\SIMS\CARENAGEM W UNDERTRAY\4-2\.h5\MESH\2026-06-05_01-14-48"
+BASE_OUTPUT_DIR = r"Z:\ANSYS\SIMS\CARENAGEM W UNDERTRAY\4-2\Results"
+RUN_TIMESTAMP = "PC1_" + datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+OUTPUT_DIR    = os.path.join(BASE_OUTPUT_DIR, RUN_TIMESTAMP)
+
+TARGET_MESHES = ["m01", "m02", "m03"]
+
+MESHES = []
+if os.path.exists(MESH_INPUT_DIR):
+    for file in sorted(os.listdir(MESH_INPUT_DIR)):
+        if file.endswith(".msh.h5"):
+            label = file.replace(".msh.h5", "").lower()
+            if any(label.startswith(target) for target in TARGET_MESHES):
+                full_path = os.path.join(MESH_INPUT_DIR, file).replace("\\", "/")
+                MESHES.append((label, full_path))
+else:
+    print(f"\n[AVISO] O diretorio de malhas nao foi encontrado: {MESH_INPUT_DIR}\n")
+
+# ==============================================================================
+# PARÂMETROS FÍSICOS
+# ==============================================================================
+ITERATIONS                = 500
+VELOCITY_INLET_MS         = 20.0
+TURBULENCE_INTENSITY      = 0.05
+TURBULENT_VISCOSITY_RATIO = 10
+
+REF_VELOCITY = 20.0
+REF_AREA     = 0.5332619845     # m²
+REF_DENSITY  = 1.225
+REF_LENGTH   = 1.0
+
+DRAG_VECTOR = [1, 0, 0]
+LIFT_VECTOR = [0, 0, 1]
+
+ZONES = {
+    "inlet":       "inlet",
+    "outlet":      "outlet",
+    "symmetry":    "symmetry",
+    "ground":      "ground",
+    "top":         "topwall",
+    "side":        "sidewall",
+    "wheel_patch": "wheel_patch",
+    "body":        "body",
+    "wheel_f":     "body-wheel_f-enclosure-enclosure",
+    "wheel_r":     "body-wheel_r-enclosure-enclosure",
+    "rw":          "body-elements_rw-enclosure-enclosure",
+    "sidewing":    "body-elements_side-enclosure-enclosure",
+    "fw":          "body-elements_fw-enclosure-enclosure"
+}
+
+WALL_ZONES = [
+    ZONES["body"], ZONES["wheel_f"], ZONES["wheel_r"],
+    ZONES["rw"], ZONES["sidewing"], ZONES["fw"], ZONES["wheel_patch"]
+]
+
+WHEEL_OMEGA    = -87.492
+WHEEL_F_ORIGIN = [-0.0263805, -0.60075, 0.2305315]
+WHEEL_R_ORIGIN = [ 1.5359931, -0.59435, 0.2305315]
+WHEEL_AXIS     = [0.0, 1.0, 0.0]
+
+# ==============================================================================
+# SOLVER SETUP
+# ==============================================================================
+def setup_solver(solver):
+    print("  → Setting turbulence model: SST k-ω")
+    viscous = solver.settings.setup.models.viscous
+    viscous.model         = "k-omega"
+    viscous.k_omega_model = "sst"
+
+    bc = solver.settings.setup.boundary_conditions
+
+    print("  → Inlet BC")
+    inlet = bc.velocity_inlet[ZONES["inlet"]]
+    inlet.momentum.velocity_specification_method = "Magnitude, Normal to Boundary"
+    inlet.momentum.velocity                      = VELOCITY_INLET_MS
+    inlet.turbulence.turbulent_specification     = "Intensity and Viscosity Ratio"
+    inlet.turbulence.turbulent_intensity         = TURBULENCE_INTENSITY
+    inlet.turbulence.turbulent_viscosity_ratio   = TURBULENT_VISCOSITY_RATIO
+
+    print("  → Outlet BC")
+    outlet = bc.pressure_outlet[ZONES["outlet"]]
+    outlet.momentum.gauge_pressure                       = 0
+    outlet.turbulence.turbulent_specification            = "Intensity and Viscosity Ratio"
+    outlet.turbulence.backflow_turbulent_intensity       = TURBULENCE_INTENSITY
+    outlet.turbulence.backflow_turbulent_viscosity_ratio = TURBULENT_VISCOSITY_RATIO
+
+    print("  → Top/Side/Patch walls BC (Specified Shear = 0)")
+    for zone in [ZONES["top"], ZONES["side"], ZONES["wheel_patch"]]:
+        slip_wall = bc.wall[zone]
+        slip_wall.momentum.shear_bc = "Specified Shear"
+        try:
+            slip_wall.momentum.shear_bc_x = 0.0
+            slip_wall.momentum.shear_bc_y = 0.0
+            slip_wall.momentum.shear_bc_z = 0.0
+        except AttributeError:
+            try:
+                slip_wall.momentum.shear.shear_bc_x = 0.0
+                slip_wall.momentum.shear.shear_bc_y = 0.0
+                slip_wall.momentum.shear.shear_bc_z = 0.0
+            except AttributeError:
+                pass
+
+    print("  → Ground BC (Settings API - 2025 R2 Native)")
+    ground = bc.wall[ZONES["ground"]]
+    ground.momentum.wall_motion = "Moving Wall"
+    ground.momentum.velocity_spec = "Translational"
+    ground.momentum.speed = {"value": VELOCITY_INLET_MS}
+    ground.momentum.direction = [1.0, 0.0, 0.0]
+
+    print("  → Wheel rotation BC (Settings API - 2025 R2 Native)")
+    for zone, origin in [(ZONES["wheel_f"], WHEEL_F_ORIGIN), (ZONES["wheel_r"], WHEEL_R_ORIGIN)]:
+        wheel = bc.wall[zone]
+        wheel.momentum.wall_motion = "Moving Wall"
+        wheel.momentum.rotating = True
+        wheel.momentum.rotation_speed = {"value": WHEEL_OMEGA}
+        wheel.momentum.rotation_axis_direction = WHEEL_AXIS
+        wheel.momentum.rotation_axis_origin = origin
+
+    print("  → Reference values")
+    ref = solver.settings.setup.reference_values
+    ref.velocity = REF_VELOCITY
+    ref.area     = REF_AREA
+    ref.density  = REF_DENSITY
+    ref.length   = REF_LENGTH
+
+# ==============================================================================
+# MONITORES E GRÁFICOS
+# ==============================================================================
+def setup_monitors(solver, label, output_dir):
+    print("  → Setting up Report Definitions (Monitors)...")
+    rd = solver.settings.solution.report_definitions
+
+    reports_to_create = [
+        (f"cd_{label}", "drag", DRAG_VECTOR),
+        (f"cl_{label}", "lift", LIFT_VECTOR),
+        (f"drag_N_{label}", "force", DRAG_VECTOR),
+        (f"lift_N_{label}", "force", LIFT_VECTOR)
+    ]
+
+    created_reports = []
+
+    for name, r_type, vector in reports_to_create:
+        if r_type == "drag": category = rd.drag
+        elif r_type == "lift": category = rd.lift
+        else: category = rd.force
+
+        try:
+            if name in category.get_object_names(): category[name].delete()
+        except Exception: pass
+
+        category[name] = {}
+        report = category[name]
+
+        for attr in ["thread_names", "surface_names", "surfaces", "zones", "zone_names", "boundaries"]:
+            try:
+                setattr(report, attr, WALL_ZONES)
+                break
+            except AttributeError: continue
+
+        try: report.force_vector = vector
+        except AttributeError: pass
+        created_reports.append(name)
+
+    print("  → Creating Report File (History Tracker)...")
+    try:
+        rf = solver.settings.solution.monitor.report_files
+        rf_name = f"forces_history_{label}"
+        if rf_name in rf.get_object_names(): rf[rf_name].delete()
+
+        rf[rf_name] = {}
+        rf[rf_name].report_defs = created_reports
+        out_path = os.path.join(output_dir, f"forces_history_{label}.out").replace("\\", "/")
+        rf[rf_name].file_name = out_path
+        rf[rf_name].print = True
+    except Exception as e:
+        print(f"  [AVISO] Nao foi possivel criar o report file: {e}")
+
+# ==============================================================================
+# START & ITERATE
+# ==============================================================================
+def run_simulation(solver, label, output_dir):
+    setup_monitors(solver, label, output_dir)
+    print("  → Hybrid initialization")
+    solver.settings.solution.initialization.hybrid_initialize()
+
+    print(f"  → Running {ITERATIONS} iterations")
+    solver.settings.solution.run_calculation.iterate(iter_count=ITERATIONS)
+
+    cas_path = os.path.join(output_dir, f"{label}_result.cas.h5").replace("\\", "/")
+    dat_path = os.path.join(output_dir, f"{label}_result.dat.h5").replace("\\", "/")
+    solver.settings.file.write_case(file_name=cas_path)
+    solver.settings.file.write_data(file_name=dat_path)
+
+    rd = solver.settings.solution.report_definitions
+    final_vals = {}
+    for name in [f"cd_{label}", f"cl_{label}", f"drag_N_{label}", f"lift_N_{label}"]:
+        try:
+            result = rd.compute(report_defs=[name])
+            if isinstance(result, dict): val = result.get(name)
+            elif isinstance(result, list) and len(result) > 0: val = result[0].get(name)
+            else: val = 0.0
+            if isinstance(val, (list, tuple)): val = val[0]
+            final_vals[name] = float(val) if val is not None else 0.0
+        except Exception: final_vals[name] = 0.0
+
+    cd = final_vals[f"cd_{label}"]
+    cl = final_vals[f"cl_{label}"]
+    drag_n = final_vals[f"drag_N_{label}"]
+    lift_n = final_vals[f"lift_N_{label}"]
+    return cd, cl, drag_n, lift_n
+
+# ==============================================================================
+# MAIN LOOP DAS MALHAS
+# ==============================================================================
+def main():
+    if not MESHES: return
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    summary = []
+
+    for label, mesh_path in MESHES:
+        start_time = time.time()
+        solver = None
+        try:
+            solver = pyfluent.launch_fluent(
+                product_version="25.2", mode="solver", precision="double",
+                processor_count=6, ui_mode="no_gui", cleanup_on_exit=True,
+            )
+            solver.settings.file.read_mesh(file_name=mesh_path)
+            setup_solver(solver)
+            cd, cl, drag_n, lift_n = run_simulation(solver, label, OUTPUT_DIR)
+
+            summary.append({
+                "mesh": label, "mesh_path": mesh_path, "cd": f"{cd:.5f}", "cl": f"{cl:.5f}",
+                "drag_N": f"{drag_n:.5f}", "lift_N": f"{lift_n:.5f}", "time_s": f"{(time.time() - start_time):.1f}",
+            })
+        except Exception as e:
+            summary.append({
+                "mesh": label, "mesh_path": mesh_path, "cd": "ERROR", "cl": "ERROR",
+                "drag_N": "ERROR", "lift_N": "ERROR", "time_s": "ERROR",
+            })
+        finally:
+            if solver is not None:
+                try: solver.exit()
+                except Exception: pass
+
+    csv_path = os.path.join(OUTPUT_DIR, "mesh_independence_summary.csv")
+    with open(csv_path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["mesh", "cd", "cl", "drag_N", "lift_N", "time_s", "mesh_path"])
+        writer.writeheader()
+        writer.writerows(summary)
+
+if __name__ == "__main__":
+    main()

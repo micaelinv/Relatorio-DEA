@@ -1,0 +1,472 @@
+
+\documentclass[11pt,a4paper]{article}
+
+%% Language and font encodings
+\usepackage[portuguese]{babel} 
+\usepackage[T1]{fontenc}
+\usepackage{pmboxdraw}
+
+%% Sets page size and margins
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\fancyfoot[C]{\thepage} % Numeração no centro 
+
+%% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\setlength{\marginparwidth}{2cm}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage[colorlinks=true, allcolors=black]{hyperref}
+\usepackage{multibib}
+\newcites{web}{Webgrafia} 
+\usepackage{url}
+\usepackage{minted}
+\usepackage{titling}
+\usepackage{csquotes}
+\usepackage{tabularx}
+\usepackage[final]{microtype} % Adjusts spacing subtly to eliminate overfull boxes
+\usepackage{float}
+%\usepackage{indentfirst}
+\usepackage{xurl}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{stackengine}
+\usepackage{threeparttable}
+\usepackage{xcolor}
+\usepackage{multirow} 
+\usepackage{parskip}
+\usepackage[minted,most]{tcolorbox}
+\usepackage{pdfpages}
+\tcbuselibrary{listings,minted,breakable}
+\definecolor{navy}{RGB}{0,32,96} 
+\definecolor{nexusred}{RGB}{176,0,0}
+\definecolor{darkgreen}{RGB}{17, 105, 0}
+
+
+% Forçar o minted a carregar os tokens de coloração do Python
+\newminted{python}{python3}
+
+% Configuração das margens para acomodar o cabeçalho
+\geometry{a4paper,top=3cm,bottom=3cm,left=3cm,right=3cm,headheight=26pt}
+
+% --- ESTILO PARA AS PÁGINAS "NORMAIS" ---
+\pagestyle{fancy}
+\fancyhf{} 
+
+\renewcommand{\sectionmark}[1]{
+  \fancyhead[L]{ \small Departamento \\ 
+    \small  de Aerodinâmica }
+}
+%\renewcommand{\chaptermark}[1]{
+%  \markboth{\MakeUppercase{{#1}}}{}}
+
+% Cabeçalho Esquerdo: O conteúdo já foi guardado em maiúsculas no \sectionmark
+\fancyhead[L]{\small\itshape\rightmark\/}
+
+% Cabeçalho Direito: Capítulo com prefixo
+  \fancyhead[R]{\includegraphics[height=0.5cm]{figures/nexuspreto.png}} 
+
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- ESTILO PARA A PÁGINA INICIAL DO CAPÍTULO ---
+\fancypagestyle{plain}{ \fancyhf{}
+  \fancyhead[L]{ \small Departamento \\ 
+    \small  de Aerodinâmica }
+  \fancyhead[R]{\includegraphics[height=0.75cm]{figures/nexuspreto.png}} 
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.4pt}
+}
+
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}
+  {-3.25ex \@plus-1ex \@minus-.2ex}
+  {1.5ex \@plus.2ex}
+  {\normalfont\normalsize\bfseries}}    
+\makeatother
+
+
+
+\selectlanguage{portuguese}
+
+\begin{document}
+\includepdf[pages=1]{CAPA.pdf}
+\newpage
+
+%\tableofcontents
+
+\section{Tipos de Transferência de Calor}
+
+\subsection{Condução}
+
+A condução é o mecanismo de difusão de calor predominante em materiais sólidos,
+importante ao nível dos componentes. O calor flui da zona de maior temperatura
+para a de menor temperatura.
+\begin{itemize}
+  \item Acumulador: O calor gerado em células cilíndricas é transferido
+radialmente (através das paredes) e axialmente (através dos polos). Como os
+polos são metálicos (e.g., alumínio) possuem condutividade térmica (capacidade de
+transferir calor) superior à das paredes, pelo que a transferência de calor por
+condução na direção axial é consideravelmente mais eficiente. Este princípio
+pode tornar o uso de cold plates na parte superior das células uma opção viável.
+  \item Motores: O calor é transferido da superfície do motor elétrico para o
+líquido de arrefecimento (e.g, numa cooling sleeve) por condução, através de
+ligas metálicas altamente condutoras como o alumínio. 
+\end{itemize}
+
+
+\subsection{Convecção}
+
+Talvez o processo mais importante do ponto de vista da aerodinâmica. Consiste na
+transferência de calor através de um fluido em movimento.  A convecção pode ser
+forçada (onde o fluido é empurrado/puxado por uma ventoinha ou bomba) ou natural
+(onde o fluido se move devido a diferenças de densidade causadas por variações
+de temperatura). 
+\begin{itemize}
+  \item Arrefecimento a Ar (Air Cooling) num acumulador: à medida que o ar flui
+entre as células, absorve o calor e transporta-o para longe.  
+  \item Arrefecimento a Líquido (Liquid Cooling): o fluido de arrefecimento flui
+através de canais em cold plates ou cooling sleeves, absorvendo o calor do
+componente. De seguida, o fluido viaja até um radiador, que por sua vez transfere
+o calor para o ambiente através de convecção. 
+\end{itemize}
+
+\subsection{Radiação}
+
+Consiste na transferência de calor através de ondas eletromagnéticas, sendo mais
+relevante em altas temperaturas. Como na Formula Student esperamos lidar com
+temperaturas baixas, a radiação é desprezível.
+
+\section{Componentes Vitais}
+
+\subsection[Acumulador (Pack de Baterias)]{\textcolor{nexusred}{Acumulador (Pack
+de Baterias)\footnotemark[1]}}
+
+\footnotetext[1]{\color{nexusred}vermelho: fontes de calor; \color{blue} azul: perdas de calor}
+
+A alínea EV 5.8.4 do regulamento indica que a temperatura máxima de qualquer uma
+das células no acumulador é de 60$\space^o$C. Através de simulações será
+possível comprovar a eficácia e melhorar o desenho de cold plates ou dutos e
+canais de arrefecimento. Neste último caso, análises de CFD permitem projetar o
+espaçamento entre células para otimizar espaço e guiar o fluxo, o arranjo das
+células, a inserção de guias internas para canais de refrigeração, e avaliar a
+uniformidade do fluxo sem aumentar excessivamente o arrasto aerodinâmico.
+
+As condições extremas serão expectáveis de acontecer durante o Endurance, onde o
+pack é sujeito a uma descarga profunda e a vários ciclos de carga e descarga.
+Através de LTS (Lap Time Simulation) e modelos baseados em Simulink por exemplo,
+é possível retirar dados sobre o uso de energia e utilizar estes dados em
+simulações térmicas do pack.
+
+\begin{figure}[H]
+  \hfill
+    \begin{subfigure}{0.26\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/FSUM_airduct_splitters.jpeg}
+    \caption{Duto de arrefecimento com splitters}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.26\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/FSUM_accumulator_airduct.jpeg}
+    \caption{Pack com dutos de arrefecimento}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.26\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/FSUM_halfpack_airduct.jpeg}
+    \caption{Visão do interior de meio pack com dutos de arrefecimento}
+  \end{subfigure}
+  \caption{Pack de baterias e dutos de arrefecimento, FSUMinho. \textit{Fonte:~\protect\citeweb{uminho2025cfd-driven-design}}}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/FSUM_streamlines_cellscoloredbytemperature.png}
+  \caption{Vista lateral das streamlines do fluxo e contornos de temperatura das
+  células, para $v_{inlet}$ = (a) 18 m/s, (b) 17 m/s e (c) 16 m/s e
+  $T_{amb} = 30^\circ$C. \textit{Fonte:~\protect\citeweb{uminho2025cfd-driven-design}}}
+\end{figure}
+
+\subsection[Motor(es) Elétrico(s)]{\textcolor{nexusred}{Motor(es) Elétrico(s)}}
+
+Possuem elevada densidade de potência e são fontes de calor significativas
+devido a fenómenos eletromagnéticos (perdas por efeito Joule no cobre, correntes
+de Foucault), fricção mecânica interna, etc. 
+
+Nos casos de motores montados nos cubos das rodas (in-hub motors), a situação
+torna-se ainda mais complicada devido ao calor proveniente dos discos e o espaço
+confinado onde o motor está inserido que restringe a circulação de ar e
+consequente dissipação de calor por convecção.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.35\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/2wd.jpeg}
+    \caption{Motor \enquote*{central} num EV RWD.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/4wd.jpeg}
+    \caption{\textit{In-hub} motor num EV 4WD.}
+  \end{subfigure}
+  \caption{Comparação entre configurações de powertrain elétrico.}\label{fig:ev-powertrains}
+\end{figure}
+  
+A gestão eficaz da temperatura evita a desmagnetização e outros problemas que
+provoquem perda de rendimento do motor. Através de simulações é possível
+verificar e otimizar o arrefecimento através de cooling sleeves, ou verificar a
+eficácia de aletas externas do motor que aumentam a área de superfície e
+promovem a convecção por ar atmosférico ou canalizado. 
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/motor_cooling_architectures.jpeg}
+    \caption{}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.25\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/cooling_sleeve.jpeg}
+    \caption{}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.25\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/fasttube_aircooling_wheel_2.jpeg}
+    \caption{}
+  \end{subfigure}
+  \caption{(a) À esquerda cooling sleeve (convecção por fluido), à direita
+  aletas acopladas ao motor (convecção por ar). (b) CAD de Cooling sleeve.
+  \textit{Fonte:~\protect\citeweb{lohawala2025design}} (c) Duto para
+  arrefecimento de motores \textit{in-hub} dianteiros, FaSTTUBe. \textit{Fonte:~\protect\citeweb{derinaldis2025cooling}}}
+\end{figure}
+
+\subsection[Inversores]{\textcolor{nexusred}{Inversores}}
+
+Convertem a corrente contínua DC em corrente alternada AC para alimentar os
+motores elétricos. O inversor pode facilmente sofrer flutuações abruptas de
+temperatura em situações de carga elevada do motor, acelerações, travagens
+regenerativas, etc. Por motivos de segurança, se um limite crítico de
+temperatura for excedido, o inversor desliga-se automaticamente para
+autoproteção. 
+
+Pelo que foi pesquisado, a solução utilizada em todos os casos consultados é
+usar cold plates.
+
+\subsection[Dutos de Arrefecimento]{\textcolor{blue}{Dutos de Arrefecimento}}
+
+Os dutos captam ar da carenagem (\textit{inlets}), guiam-no pelos componentes a
+arrefecer e descarregam-no para o exterior (\textit{outlets}). Ao desenhá-los,
+deve-se equilibrar a dissipação de calor com a penalização em arrasto (cooling
+drag).
+
+\begin{itemize}
+  \item \textbf{Inlets e outlets:} Os \textit{inlets} devem ser colocados em
+  zonas de alta pressão estática ($C_p > 0$), enquanto os \textit{outlets} se posicionam em
+  regiões de baixa pressão ($C_p < 0$) para garantir um gradiente de pressão
+  favorável ao escoamento. O recurso a \textit{NACA ducts} permite captar ar 
+  de forma eficiente, minimizando perdas para drag.
+  
+  \item \textbf{Componentes Internos:} Para além de uniformizar o fluxo antes de
+  entrar nos componentes, a utilização de difusores reduz a velocidade do fluxo
+  e converte pressão dinâmica em estática, o que basicamente ajuda a empurrar o
+  ar pelos dutos.
+  
+  Também podem ser adicionadas guias para garantir uma distribuição uniforme do
+  caudal.
+  
+  \item \textbf{Ventoinhas:} Como as velocidades na Formula Student são
+  maioritariamente baixas, o caudal pode ser insuficiente em certos casos. A
+  incorporação de ventoinhas energiza o fluxo, fornecendo a pressão estática
+  necessária para vencer a resistência imposta pelos componentes internos.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.45\linewidth]{figures/airducts_battery.png}
+  \caption{Duto de arrefecimento do pack de baterias.}
+  \label{fig:airducts_battery}
+\end{figure}
+
+\subsection[Cooling Loops]{\textcolor{blue}{Cooling Loops, cold plates, cooling
+sleeves e radiadores}}
+
+Tendo em conta que os líquidos de arrefecimento têm uma capacidade térmica
+mássica bastante superior à do ar, a utilização de cooling loops é a solução
+mais eficaz para fazer a gestão térmica da maioria dos componentes críticos,
+embora a sua implementação seja inevitavelmente mais cara e complexa, pelo que
+muitas vezes nem se justifica a sua utilização.
+
+Este sistema tem componentes obrigatórios como tubulação, a bomba que impulsiona
+o fluido através do sistema, e radiador(es) que transfere(m) o calor do fluido
+para o ar. A este sistema adicionam-se cooling sleeves e cold plates à
+descrição, desde que se tenha em conta a potência da bomba e a capacidade de
+dissipação de calor do(s) radiador(es). Daí este sistema ser particularmente
+útil em configurações de powertrain elétrico com motores \textit{in-hub}, dada a
+necessidade de arrefecer vários motores e respetivos inversores, e o espaço
+limitado para a circulação de ar atmosférico.
+
+\begin{figure}[H]
+  \begin{subfigure}{0.4\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/hannover_cooling_loop.jpeg}
+    \caption{}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.58\textwidth}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/Memoria_Anexos_TFG_coldplate_cad.jpeg}
+    \caption{}
+  \end{subfigure}
+  \caption{(a) Esquema de cooling loop. (b) CAD de Cold plate.
+  \textit{Fonte:~\protect\citeweb{castrillo2018design}} }\label{fig:coolingloops}
+\end{figure}
+
+\section{CFD}
+
+Neste contexto são aplicáveis simulações de componentes individuais e de carro todo. 
+
+Simulações com o carro todo são úteis quando queremos analisar o fluxo de ar em
+torno do carro para, por exemplo, definir a melhor posição do inlet para um duto
+de arrefecimento do acumulador. Podemos também concluir se a adição de
+determinado elemento para cooling gera demasiado arrasto ou perturba demasiado o
+fluxo.
+
+\begin{figure}[H]
+  \begin{subfigure}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/FST13_accumulator_cooling_system.png}
+    \caption{}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.46\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/FST13_CpT_streamines.png}
+    \caption{}
+  \end{subfigure}
+  \caption{(a) Sistema atmosférico de arrefecimento do acumulador. (b)
+  Streamlines do caudal que entra nos canais, coloridas por CpT. FST13
+  \textit{Fonte:~\protect\citeweb{ramalho2022keeping}}}\label{fig:fst13-streamlines}
+\end{figure}
+
+Inlets devem ser colocados em zonas de alta pressão, e outlets em zonas de baixa
+pressão (é este gradiente de pressão favorável que obriga o ar a entrar e
+atravessar o sistema). Podemos observar na Figura~\ref{fig:fst13-streamlines}
+(b) que os inlets foram colocados numa região de alta pressão ($CpT \approx 1$).
+Imediatamente após a entrada do fluxo no NACA duct, há uma quebra de pressão e
+consequente aceleração do fluxo. Para contornar esta quebra de pressão, foram
+instaladas ventoinhas entre o NACA Duct e o difusor (canal que expande, 4) que
+canaliza o ar para o topo do pack de baterias. As ventoinhas energizam o fluxo
+(CpT aumenta instantaneamente devido a um aumento substancial na pressão
+estática), favorecendo assim o gradiente de pressão favorável que se torna mais
+forte comparativamente ao caso em que tais ventoinhas não existem, para permitir
+um fluxo uniforme ao longo do acumulador e evitar que o ar estagne devido à
+resistência ao movimento imposta pelos componentes internos deste. 
+
+Simular o carro todo também nos permite obter dados sobre qual o caudal de ar
+que efetivamente atinge determinado inlet mediante alterações na velocidade ou
+yaw e quais as suas propriedades (pressão, velocidade, etc.), e usar estes dados
+para definir condições de fronteira numa simulação térmica de componente
+individual, por exemplo.
+
+Para que uma simulação com o carro todo seja computacionalmente viável e
+executada em tempo útil muitos elementos são simplificados. As simulações de
+componentes individuais são úteis para confirmar a eficácia do design do
+componente e melhorá-lo tendo em conta os resultados obtidos nestas simulações.
+Como nestes casos a geometria que é simulada é normalmente simples, como por
+exemplo os canais internos de uma cooling sleeve/cold plate ou o sistema de
+refrigeração de um acumulador por ar, isto permite usar uma malha com uma
+resolução muito superior que permite capturar fielmente os fenómenos relevantes.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.36\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/mesh_cells.jpeg}
+    \caption{Inflation Layers nas células do acumulador. \textit{Fonte:~\protect\citeweb{uminho2025cfd-driven-design}}}
+    \label{fig:mesh-cells}
+  \end{subfigure}%
+  \hfill
+  \begin{subfigure}{0.48\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/mesh_coldplate.jpeg}
+    \caption{Malha para cold plate. \textit{Fonte:~\protect\citeweb{castrillo2018design}}}
+    \label{fig:mesh-coldplate}
+  \end{subfigure}
+  \caption{Detalhes da malha gerada para os componentes do acumulador.}\label{fig:mesh-details}
+\end{figure}
+
+Alguns parâmetros que podemos ter em conta ao desenhar canais internos são as
+quebras de pressão e a transferência de calor. A quebra de pressão está
+relacionada com a resistência imposta ao movimento do fluido. Quanto maior a
+quebra de pressão, mais dificuldades o fluido está a ter para atravessar o
+sistema, o que resulta na necessidade de uma bomba mais potente e maior consumo
+de energia. Obstáculos, raios de curvatura apertados e mudanças bruscas de
+direção são as principais causas de quebra de pressão. No entanto, tais mudanças
+de direção e mistura do fluido devido à turbulência são favoráveis à
+transferência de calor. Portanto, os canais internos que direcionam o fluxo do
+fluido de arrefecimento devem equilibrar a quebra de pressão e a transferência
+de calor.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/lohawala-sehar-bs-meche-2025-thesis[17]_coolingsleeve_temperature.jpeg}
+    \caption{Contornos de Temperatura.}
+  \end{subfigure}%
+  \hfill
+  \begin{subfigure}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/lohawala-sehar-bs-meche-2025-thesis[17]_coolingsleeve_pressure.jpeg}
+    \caption{Contornos de Pressão. }
+  \end{subfigure}
+  \caption{Resultados de pós-processamento de cooling sleeve. \textit{Fonte:~\protect\citeweb{lohawala2025design}}}\label{fig:cfd-results}
+\end{figure}
+
+Para simular o movimento das ventoinhas em casos específicos como o da
+\hyperref[fig:fst13-streamlines]{Figura~\ref{fig:fst13-streamlines}} ou a
+\hyperref[fig:accumulator_fans]{Figura~\ref{fig:accumulator_fans}}, podemos
+simplesmente especificar como uma região que adiciona momento ao fluxo, ou numa
+abordagem mais rigorosa mas complexa, MRFs (Multiple Reference Frames).
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/680453_batterycooling.jpeg}
+    \caption{Acumulador com ventoinhas de ambos os lados.}
+  \end{subfigure}%
+  \hfill
+  \begin{subfigure}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/680453_cfd_battery.jpeg}
+    \caption{Contornos de Temperatura.}
+  \end{subfigure}
+  \caption{Acumulador refrigerado por ventoinhas de ambos os
+  lados. \textit{Fonte:~\protect\citeweb{uporto_160113_dissertation}}}\label{fig:accumulator_fans}
+\end{figure}
+
+Para simular radiadores normalmente opta-se por modelar o radiador como um bloco
+e especificá-lo como uma zona porosa. Utiliza-se modelo de meio poroso de
+Darcy-Forchheimer, sendo necessário determinar o coeficiente de Darcy (D) e o
+coeficiente de Forchheimer (F) a partir da curva de pressão estática versus
+velocidade do fluxo, fornecida pelo fabricante.
+
+% --- Parte 2: Webgrafia (Sites) ---
+\addcontentsline{toc}{section}{Webgrafia}
+\bibliographystyleweb{IEEEtran}
+\bibliographyweb{bibliography}
+
+
+
+
+\end{document}
+
