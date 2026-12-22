@@ -21,6 +21,14 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
+\bibitem{niedzinski2019evolution}
+\BIBentryALTinterwordspacing
+M.~Niedzinski, ``The evolution of constellium al-li alloys for space launch and
+  crew module applications,'' \emph{Light Metal Age Magazine}, Feb. 2019.
+  [Online]. Available:
+  \url{https://www.lightmetalage.com/news/industry-news/aerospace/article-the-evolution-of-constellium-al-li-alloys-for-space-launch-and-crew-module-applications/}
+\BIBentrySTDinterwordspacing
+
 \bibitem{meyer1973isogrid}
 \BIBentryALTinterwordspacing
 R.~R. Meyer and J.~I. Harwood, O. P. e~Orlando, ``Isogrid design handbook,''
@@ -36,12 +44,11 @@ M.~Lange, ``{SWPlugins Suite: Parametric NURBS Patterns and Surfaces in
   \url{https://www.swplugins.com/}
 \BIBentrySTDinterwordspacing
 
-\bibitem{niedzinski2019evolution}
+\bibitem{rector2026linkage}
 \BIBentryALTinterwordspacing
-M.~Niedzinski, ``The evolution of constellium al-li alloys for space launch and
-  crew module applications,'' \emph{Light Metal Age Magazine}, Feb. 2019.
-  [Online]. Available:
-  \url{https://www.lightmetalage.com/news/industry-news/aerospace/article-the-evolution-of-constellium-al-li-alloys-for-space-launch-and-crew-module-applications/}
+D.~Rector, ``{Linkage Mechanism Designer and Simulator},'' 2026, versão
+  3.16.42. [Online]. Available:
+  \url{https://blog.rectorsquid.com/linkage-mechanism-designer-and-simulator/}
 \BIBentrySTDinterwordspacing
 
 \bibitem{fsg2025rules}

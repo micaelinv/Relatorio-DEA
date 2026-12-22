@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.22)  22 DEC 2026 02:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.12.22)  22 DEC 2026 12:43
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -1097,42 +1097,49 @@ Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
 \rotheadsize=\dimen347
 \c@nlinenum=\count427
 \TeXr@lab=\toks57
+) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/wrapfig\wrapfig.sty
+\wrapoverhang=\dimen348
+\WF@size=\dimen349
+\c@WF@wrappedlines=\count428
+\WF@box=\box111
+\WF@everypar=\toks58
+Package: wrapfig 2003/01/31  v 3.6
 )
 Package babel Info: 'portuguese' activates 'portuges' shorthands.
-(babel)             Reported on input line 98.
+(babel)             Reported on input line 99.
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'portuguese'.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 100.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 101.
  (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count428
+\l__color_backend_stack_int=\count429
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for pmboxdraw/pmboxdraw/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for pmboxdraw/pmboxdraw/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 101.
+LaTeX Font Info:    ... okay on input line 101.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1170,35 +1177,35 @@ LaTeX Font Info:    ... okay on input line 100.
 
 (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count429
-\scratchdimen=\dimen348
-\scratchbox=\box111
-\nofMPsegments=\count430
-\nofMParguments=\count431
-\everyMPshowfont=\toks58
-\MPscratchCnt=\count432
-\MPscratchDim=\dimen349
-\MPnumerator=\count433
-\makeMPintoPDFobject=\count434
-\everyMPtoPDFconversion=\toks59
+\scratchcounter=\count430
+\scratchdimen=\dimen350
+\scratchbox=\box112
+\nofMPsegments=\count431
+\nofMParguments=\count432
+\everyMPshowfont=\toks59
+\MPscratchCnt=\count433
+\MPscratchDim=\dimen351
+\MPnumerator=\count434
+\makeMPintoPDFobject=\count435
+\everyMPtoPDFconversion=\toks60
 ) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
  (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring ON on input line 100.
+Package hyperref Info: Link coloring ON on input line 101.
  (main.out) (main.out)
 \@outlinefile=\write6
 \openout6 = `main.out'.
 
-LaTeX Info: Redefining \microtypecontext on input line 100.
-Package microtype Info: Applying patch `item' on input line 100.
-Package microtype Info: Applying patch `toc' on input line 100.
-Package microtype Info: Applying patch `eqnum' on input line 100.
-Package microtype Info: Applying patch `footnote' on input line 100.
-Package microtype Info: Applying patch `verbatim' on input line 100.
-LaTeX Info: Redefining \microtypesetup on input line 100.
+LaTeX Info: Redefining \microtypecontext on input line 101.
+Package microtype Info: Applying patch `item' on input line 101.
+Package microtype Info: Applying patch `toc' on input line 101.
+Package microtype Info: Applying patch `eqnum' on input line 101.
+Package microtype Info: Applying patch `footnote' on input line 101.
+Package microtype Info: Applying patch `verbatim' on input line 101.
+LaTeX Info: Redefining \microtypesetup on input line 101.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1215,12 +1222,13 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: listings package is loaded.
 Package caption Info: threeparttable package is loaded.
+Package caption Info: wrapfig package is loaded.
 Package caption Info: End \AtBeginDocument code.
-\c@lstlisting=\count435
+\c@lstlisting=\count436
  (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
 Package: inputenc 2024/02/08 v1.3d Input encoding file
-\inpenc@prehook=\toks60
-\inpenc@posthook=\toks61
+\inpenc@prehook=\toks61
+\inpenc@posthook=\toks62
 ) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape.sty
 Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
  (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/pdflscape\pdflscape-nometadata.sty
@@ -1230,32 +1238,32 @@ Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 )
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 ))
-Package translations Info: no dictionary file `translations-basic-dictionary-portuges.trsl' found. on input line 100.
+Package translations Info: no dictionary file `translations-basic-dictionary-portuges.trsl' found. on input line 101.
 <CAPA.pdf, id=58, 597.432pt x 845.07718pt>
 File: CAPA.pdf Graphic file (type pdf)
 <use CAPA.pdf>
-Package pdftex.def Info: CAPA.pdf  used on input line 101.
+Package pdftex.def Info: CAPA.pdf  used on input line 102.
 (pdftex.def)             Requested size: 597.43054pt x 845.07512pt.
 <CAPA.pdf, id=60, page=1, 597.432pt x 845.07718pt>
 File: CAPA.pdf Graphic file (type pdf)
 <use CAPA.pdf, page 1>
-Package pdftex.def Info: CAPA.pdf , page1 used on input line 101.
+Package pdftex.def Info: CAPA.pdf , page1 used on input line 102.
 (pdftex.def)             Requested size: 597.43054pt x 845.07512pt.
 File: CAPA.pdf Graphic file (type pdf)
 <use CAPA.pdf, page 1>
-Package pdftex.def Info: CAPA.pdf , page1 used on input line 101.
+Package pdftex.def Info: CAPA.pdf , page1 used on input line 102.
 (pdftex.def)             Requested size: 597.45789pt x 845.1138pt.
 File: CAPA.pdf Graphic file (type pdf)
 <use CAPA.pdf, page 1>
-Package pdftex.def Info: CAPA.pdf , page1 used on input line 101.
+Package pdftex.def Info: CAPA.pdf , page1 used on input line 102.
 (pdftex.def)             Requested size: 597.45789pt x 845.1138pt.
 File: CAPA.pdf Graphic file (type pdf)
 <use CAPA.pdf, page 1>
-Package pdftex.def Info: CAPA.pdf , page1 used on input line 101.
+Package pdftex.def Info: CAPA.pdf , page1 used on input line 102.
 (pdftex.def)             Requested size: 597.45789pt x 845.1138pt.
 File: CAPA.pdf Graphic file (type pdf)
 <use CAPA.pdf, page 1>
-Package pdftex.def Info: CAPA.pdf , page1 used on input line 101.
+Package pdftex.def Info: CAPA.pdf , page1 used on input line 102.
 (pdftex.def)             Requested size: 597.45789pt x 845.1138pt.
  [1
 
@@ -1264,105 +1272,50 @@ Package pdftex.def Info: CAPA.pdf , page1 used on input line 101.
 <figures/spaceua.png, id=79, 157.33781pt x 46.67438pt>
 File: figures/spaceua.png Graphic file (type png)
 <use figures/spaceua.png>
-Package pdftex.def Info: figures/spaceua.png  used on input line 112.
+Package pdftex.def Info: figures/spaceua.png  used on input line 113.
 (pdftex.def)             Requested size: 71.93452pt x 21.33955pt.
  [2{C:/Users/micae/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}
 
  <./figures/spaceua.png>]
 File: figures/spaceua.png Graphic file (type png)
 <use figures/spaceua.png>
-Package pdftex.def Info: figures/spaceua.png  used on input line 122.
+Package pdftex.def Info: figures/spaceua.png  used on input line 124.
 (pdftex.def)             Requested size: 71.93452pt x 21.33955pt.
  [3
 
-]
-<figures/hatch_opened_1.png, id=94, 2830.575pt x 2168.1pt>
-File: figures/hatch_opened_1.png Graphic file (type png)
-<use figures/hatch_opened_1.png>
-Package pdftex.def Info: figures/hatch_opened_1.png  used on input line 126.
-(pdftex.def)             Requested size: 426.79135pt x 326.88818pt.
+] (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd)
 
-Overfull \hbox (2.43333pt too wide) in paragraph at lines 126--127
- [][] [][] 
- []
-
-File: figures/spaceua.png Graphic file (type png)
-<use figures/spaceua.png>
-Package pdftex.def Info: figures/spaceua.png  used on input line 130.
-(pdftex.def)             Requested size: 71.93452pt x 21.33955pt.
-[4
-
- <./figures/hatch_opened_1.png>]
-<figures/sketch_corte.png, id=102, 224.2779pt x 238.9728pt>
-File: figures/sketch_corte.png Graphic file (type png)
-<use figures/sketch_corte.png>
-Package pdftex.def Info: figures/sketch_corte.png  used on input line 135.
-(pdftex.def)             Requested size: 213.39568pt x 227.3875pt.
-<figures/sketch_bempodre.png, id=103, 289.08pt x 234.1548pt>
-File: figures/sketch_bempodre.png Graphic file (type png)
-<use figures/sketch_bempodre.png>
-Package pdftex.def Info: figures/sketch_bempodre.png  used on input line 140.
-(pdftex.def)             Requested size: 196.32687pt x 159.02307pt.
-File: figures/spaceua.png Graphic file (type png)
-<use figures/spaceua.png>
-Package pdftex.def Info: figures/spaceua.png  used on input line 164.
-(pdftex.def)             Requested size: 71.93452pt x 21.33955pt.
- [5
-
- <./figures/sketch_corte.png> <./figures/sketch_bempodre.png>]
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 171.
- (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
-File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-<figures/sketch_abertura_porta.png, id=114, 298.716pt x 254.3904pt>
-File: figures/sketch_abertura_porta.png Graphic file (type png)
-<use figures/sketch_abertura_porta.png>
-Package pdftex.def Info: figures/sketch_abertura_porta.png  used on input line 204.
-(pdftex.def)             Requested size: 341.43437pt x 290.79604pt.
-<figures/hatch_opened_2.png, id=115, 3854.4pt x 2168.1pt>
-File: figures/hatch_opened_2.png Graphic file (type png)
-<use figures/hatch_opened_2.png>
-Package pdftex.def Info: figures/hatch_opened_2.png  used on input line 210.
-(pdftex.def)             Requested size: 341.43437pt x 192.0439pt.
-File: figures/spaceua.png Graphic file (type png)
-<use figures/spaceua.png>
-Package pdftex.def Info: figures/spaceua.png  used on input line 216.
-(pdftex.def)             Requested size: 71.93452pt x 21.33955pt.
- [6
-
-{C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
-File: figures/spaceua.png Graphic file (type png)
-<use figures/spaceua.png>
-Package pdftex.def Info: figures/spaceua.png  used on input line 216.
-(pdftex.def)             Requested size: 76.73128pt x 22.76228pt.
+Package caption Warning: \label without proper reference on input line 185.
+See the caption package documentation for explanation.
 
 
-Package fancyhdr Warning: \headheight is too small (26.0pt): 
-(fancyhdr)                Make it at least 26.84232pt, for example:
-(fancyhdr)                \setlength{\headheight}{26.84232pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.84232pt}.
+LaTeX Warning: Reference `fig:sketch_vista_explodida' on page 4 undefined on input line 179.
 
-[7 <./figures/sketch_abertura_porta.png> <./figures/hatch_opened_2.png>] (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd) (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd)
-Overfull \hbox (2.43333pt too wide) in paragraph at lines 233--254
- [] [][] 
- []
-
-<figures/sketch_vista_explodida.png, id=136, 234.3957pt x 331.2375pt>
+<figures/sketch_vista_explodida.png, id=97, 234.3957pt x 331.2375pt>
 File: figures/sketch_vista_explodida.png Graphic file (type png)
 <use figures/sketch_vista_explodida.png>
-Package pdftex.def Info: figures/sketch_vista_explodida.png  used on input line 269.
+Package pdftex.def Info: figures/sketch_vista_explodida.png  used on input line 185.
 (pdftex.def)             Requested size: 256.07741pt x 361.90599pt.
+<figures/hatch_opened_1.png, id=98, 2830.575pt x 2168.1pt>
+File: figures/hatch_opened_1.png Graphic file (type png)
+<use figures/hatch_opened_1.png>
+Package pdftex.def Info: figures/hatch_opened_1.png  used on input line 191.
+(pdftex.def)             Requested size: 426.79135pt x 326.88818pt.
+
+Overfull \hbox (2.43333pt too wide) in paragraph at lines 191--192
+ [][] [] 
+ []
+
 File: figures/spaceua.png Graphic file (type png)
 <use figures/spaceua.png>
-Package pdftex.def Info: figures/spaceua.png  used on input line 274.
+Package pdftex.def Info: figures/spaceua.png  used on input line 194.
 (pdftex.def)             Requested size: 71.93452pt x 21.33955pt.
-[8
+[4
 
 {C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}]
 File: figures/spaceua.png Graphic file (type png)
 <use figures/spaceua.png>
-Package pdftex.def Info: figures/spaceua.png  used on input line 274.
+Package pdftex.def Info: figures/spaceua.png  used on input line 194.
 (pdftex.def)             Requested size: 76.73128pt x 22.76228pt.
 
 
@@ -1372,33 +1325,158 @@ Package fancyhdr Warning: \headheight is too small (26.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.84232pt}.
 
-[9 <./figures/sketch_vista_explodida.png>] (web.bbl)
-<figures/ligas_refratariedade.png, id=167, 714.67pt x 506.89375pt>
+[5 <./figures/sketch_vista_explodida.png>]
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 201.
+ (C:\Users\micae\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
+File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+File: figures/spaceua.png Graphic file (type png)
+<use figures/spaceua.png>
+Package pdftex.def Info: figures/spaceua.png  used on input line 231.
+(pdftex.def)             Requested size: 76.73128pt x 22.76228pt.
+
+
+Package fancyhdr Warning: \headheight is too small (26.0pt): 
+(fancyhdr)                Make it at least 26.84232pt, for example:
+(fancyhdr)                \setlength{\headheight}{26.84232pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.84232pt}.
+
+[6{C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc} <./figures/hatch_opened_1.png>]
+<figures/render_mecanismo.png, id=136, 3854.4pt x 2168.1pt>
+File: figures/render_mecanismo.png Graphic file (type png)
+<use figures/render_mecanismo.png>
+Package pdftex.def Info: figures/render_mecanismo.png  used on input line 234.
+(pdftex.def)             Requested size: 426.79135pt x 240.04662pt.
+<figures/mecanismo_lado.png, id=137, 1114.1625pt x 663.22781pt>
+File: figures/mecanismo_lado.png Graphic file (type png)
+<use figures/mecanismo_lado.png>
+Package pdftex.def Info: figures/mecanismo_lado.png  used on input line 242.
+(pdftex.def)             Requested size: 136.57635pt x 81.29419pt.
+
+Underfull \hbox (badness 1360) in paragraph at lines 244--244
+[]\T1/lmr/m/n/10.95 (+20) Figura 4: |Me-ca-nismo da
+ []
+
+<figures/linkage-diferentes-configs-testadas.png, id=139, 1097.60063pt x 333.49594pt>
+File: figures/linkage-diferentes-configs-testadas.png Graphic file (type png)
+<use figures/linkage-diferentes-configs-testadas.png>
+Package pdftex.def Info: figures/linkage-diferentes-configs-testadas.png  used on input line 260.
+(pdftex.def)             Requested size: 426.79135pt x 129.67615pt.
+
+Overfull \hbox (2.43333pt too wide) in paragraph at lines 260--261
+ [][] [] 
+ []
+
+File: figures/spaceua.png Graphic file (type png)
+<use figures/spaceua.png>
+Package pdftex.def Info: figures/spaceua.png  used on input line 263.
+(pdftex.def)             Requested size: 76.73128pt x 22.76228pt.
+
+Package fancyhdr Warning: \headheight is too small (26.0pt): 
+(fancyhdr)                Make it at least 26.84232pt, for example:
+(fancyhdr)                \setlength{\headheight}{26.84232pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.84232pt}.
+
+[7 <./figures/render_mecanismo.png> <./figures/mecanismo_lado.png>]
+<figures/sketch_abertura_porta.png, id=150, 298.716pt x 254.3904pt>
+File: figures/sketch_abertura_porta.png Graphic file (type png)
+<use figures/sketch_abertura_porta.png>
+Package pdftex.def Info: figures/sketch_abertura_porta.png  used on input line 266.
+(pdftex.def)             Requested size: 341.43437pt x 290.79604pt.
+<figures/hatch_opened_2.png, id=151, 3854.4pt x 2168.1pt>
+File: figures/hatch_opened_2.png Graphic file (type png)
+<use figures/hatch_opened_2.png>
+Package pdftex.def Info: figures/hatch_opened_2.png  used on input line 272.
+(pdftex.def)             Requested size: 341.43437pt x 192.0439pt.
+File: figures/spaceua.png Graphic file (type png)
+<use figures/spaceua.png>
+Package pdftex.def Info: figures/spaceua.png  used on input line 275.
+(pdftex.def)             Requested size: 76.73128pt x 22.76228pt.
+
+
+Package fancyhdr Warning: \headheight is too small (26.0pt): 
+(fancyhdr)                Make it at least 26.84232pt, for example:
+(fancyhdr)                \setlength{\headheight}{26.84232pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.84232pt}.
+
+[8 <./figures/linkage-diferentes-configs-testadas.png> <./figures/sketch_abertura_porta.png>]
+File: figures/hatch_opened_2.png Graphic file (type png)
+<use figures/hatch_opened_2.png>
+Package pdftex.def Info: figures/hatch_opened_2.png  used on input line 278.
+(pdftex.def)             Requested size: 341.43437pt x 192.0439pt.
+File: figures/spaceua.png Graphic file (type png)
+<use figures/spaceua.png>
+Package pdftex.def Info: figures/spaceua.png  used on input line 284.
+(pdftex.def)             Requested size: 76.73128pt x 22.76228pt.
+
+
+Package fancyhdr Warning: \headheight is too small (26.0pt): 
+(fancyhdr)                Make it at least 26.84232pt, for example:
+(fancyhdr)                \setlength{\headheight}{26.84232pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.84232pt}.
+
+[9 <./figures/hatch_opened_2.png>]
+<figures/sketch_corte.png, id=167, 224.2779pt x 238.9728pt>
+File: figures/sketch_corte.png Graphic file (type png)
+<use figures/sketch_corte.png>
+Package pdftex.def Info: figures/sketch_corte.png  used on input line 289.
+(pdftex.def)             Requested size: 213.39568pt x 227.3875pt.
+<figures/sketch_bempodre.png, id=168, 289.08pt x 234.1548pt>
+File: figures/sketch_bempodre.png Graphic file (type png)
+<use figures/sketch_bempodre.png>
+Package pdftex.def Info: figures/sketch_bempodre.png  used on input line 294.
+(pdftex.def)             Requested size: 196.32687pt x 159.02307pt.
+File: figures/spaceua.png Graphic file (type png)
+<use figures/spaceua.png>
+Package pdftex.def Info: figures/spaceua.png  used on input line 319.
+(pdftex.def)             Requested size: 71.93452pt x 21.33955pt.
+ [10
+
+ <./figures/sketch_corte.png> <./figures/sketch_bempodre.png>]
+File: figures/spaceua.png Graphic file (type png)
+<use figures/spaceua.png>
+Package pdftex.def Info: figures/spaceua.png  used on input line 325.
+(pdftex.def)             Requested size: 71.93452pt x 21.33955pt.
+ [11
+
+]
+File: figures/spaceua.png Graphic file (type png)
+<use figures/spaceua.png>
+Package pdftex.def Info: figures/spaceua.png  used on input line 330.
+(pdftex.def)             Requested size: 71.93452pt x 21.33955pt.
+ [12
+
+] (web.bbl)
+<figures/ligas_refratariedade.png, id=193, 714.67pt x 506.89375pt>
 File: figures/ligas_refratariedade.png Graphic file (type png)
 <use figures/ligas_refratariedade.png>
-Package pdftex.def Info: figures/ligas_refratariedade.png  used on input line 285.
+Package pdftex.def Info: figures/ligas_refratariedade.png  used on input line 341.
 (pdftex.def)             Requested size: 341.43437pt x 242.16925pt.
-<figures/manufaturing_seq.jpg, id=170, 732.7375pt x 161.60374pt>
+<figures/manufaturing_seq.jpg, id=196, 732.7375pt x 161.60374pt>
 File: figures/manufaturing_seq.jpg Graphic file (type jpg)
 <use figures/manufaturing_seq.jpg>
-Package pdftex.def Info: figures/manufaturing_seq.jpg  used on input line 292.
+Package pdftex.def Info: figures/manufaturing_seq.jpg  used on input line 348.
 (pdftex.def)             Requested size: 341.43437pt x 75.30278pt.
-<figures/aluminum-panel-after-machining-forming-treatment.jpg, id=173, 732.7375pt x 550.055pt>
+<figures/aluminum-panel-after-machining-forming-treatment.jpg, id=199, 732.7375pt x 550.055pt>
 File: figures/aluminum-panel-after-machining-forming-treatment.jpg Graphic file (type jpg)
 <use figures/aluminum-panel-after-machining-forming-treatment.jpg>
-Package pdftex.def Info: figures/aluminum-panel-after-machining-forming-treatment.jpg  used on input line 299.
+Package pdftex.def Info: figures/aluminum-panel-after-machining-forming-treatment.jpg  used on input line 355.
 (pdftex.def)             Requested size: 341.43437pt x 256.31009pt.
 File: figures/spaceua.png Graphic file (type png)
 <use figures/spaceua.png>
-Package pdftex.def Info: figures/spaceua.png  used on input line 305.
+Package pdftex.def Info: figures/spaceua.png  used on input line 361.
 (pdftex.def)             Requested size: 71.93452pt x 21.33955pt.
- [10
+ [13
 
 
 ]
 File: figures/spaceua.png Graphic file (type png)
 <use figures/spaceua.png>
-Package pdftex.def Info: figures/spaceua.png  used on input line 305.
+Package pdftex.def Info: figures/spaceua.png  used on input line 361.
 (pdftex.def)             Requested size: 76.73128pt x 22.76228pt.
 
 
@@ -1408,10 +1486,10 @@ Package fancyhdr Warning: \headheight is too small (26.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.84232pt}.
 
-[11 <./figures/ligas_refratariedade.png> <./figures/manufaturing_seq.jpg>]
+[14 <./figures/ligas_refratariedade.png> <./figures/manufaturing_seq.jpg>]
 File: figures/spaceua.png Graphic file (type png)
 <use figures/spaceua.png>
-Package pdftex.def Info: figures/spaceua.png  used on input line 305.
+Package pdftex.def Info: figures/spaceua.png  used on input line 361.
 (pdftex.def)             Requested size: 76.73128pt x 22.76228pt.
 
 
@@ -1421,29 +1499,33 @@ Package fancyhdr Warning: \headheight is too small (26.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.84232pt}.
 
-[12 <./figures/aluminum-panel-after-machining-forming-treatment.jpg>]
-runsystem(latexminted cleantemp  --timestamp 20261222023354Z FAD58DE7366495DB4650CFEFAC2FCD61)...executed.
+[15 <./figures/aluminum-panel-after-machining-forming-treatment.jpg>]
+runsystem(latexminted cleantemp  --timestamp 20261222124323Z FAD58DE7366495DB4650CFEFAC2FCD61)...executed.
 
  (main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-29>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 5CA6DAB9D13801A52A264E2A662DF454;633.
+(rerunfilecheck)             Checksum: 228A795E7F3D81F2AAA01728860290CB;633.
  ) 
 Here is how much of TeX's memory you used:
- 43396 strings out of 467871
- 937084 string characters out of 5418375
- 1494999 words of memory out of 5000000
- 71479 multiletter control sequences out of 15000+600000
- 684085 words of font info for 117 fonts, out of 8000000 for 9000
+ 43507 strings out of 467871
+ 939473 string characters out of 5418375
+ 1499406 words of memory out of 5000000
+ 71570 multiletter control sequences out of 15000+600000
+ 684417 words of font info for 121 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,17n,131p,1030b,1330s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi9.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri9.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy9.pfb>
-Output written on main.pdf (12 pages, 21992936 bytes).
+Output written on main.pdf (15 pages, 28175112 bytes).
 PDF statistics:
- 276 PDF objects out of 1000 (max. 8388607)
- 39 named destinations out of 1000 (max. 500000)
- 33022 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 304 PDF objects out of 1000 (max. 8388607)
+ 47 named destinations out of 1000 (max. 500000)
+ 33037 words of extra memory for PDF output out of 35830 (max. 10000000)
 

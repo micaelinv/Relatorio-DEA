@@ -1,10 +1,10 @@
 # Fdb version 4
-["cusdep aux bbl web"] 1797904559.75089 "web.aux" "web.bbl" "web" 1797906848.9631 0
-  "web.aux" 1797906848 538 2eb65f3ccad8ea256a2878341cd0685c "pdflatex"
+["cusdep aux bbl web"] 1797943210.15091 "web.aux" "web.bbl" "web" 1797943420.74886 0
+  "web.aux" 1797943419 598 7f45a746f87e7c3e8639d1c0a298a4f2 "pdflatex"
   (generated)
   "web.bbl"
   (rewritten before read)
-["pdflatex"] 1797906834.78351 "c:/Users/micae/Downloads/DEA/main.tex" "main.pdf" "main" 1797906848.96363 0
+["pdflatex"] 1797943403.57747 "c:/Users/micae/Downloads/DEA/main.tex" "main.pdf" "main" 1797943420.74943 0
   "C:/Users/micae/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1797899920 83220 19e7e339d447655d18f120812ccbf849 ""
   "C:/Users/micae/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1797899790 13333488 047720a8c85e85535113f998e49b9898 ""
   "C:/Users/micae/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc" 1256929440 2375 baa924870cfb487815765f9094cf3728 ""
@@ -259,26 +259,30 @@
   "C:/Users/micae/AppData/Local/Programs/MiKTeX/tex/latex/trimspaces/trimspaces.sty" 1253169183 1380 971a51b00a14503ddf754cab24c3f209 ""
   "C:/Users/micae/AppData/Local/Programs/MiKTeX/tex/latex/upquote/upquote.sty" 1335534756 1088 517e01cde97c1c0baf72e69d43aa5a2e ""
   "C:/Users/micae/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
+  "C:/Users/micae/AppData/Local/Programs/MiKTeX/tex/latex/wrapfig/wrapfig.sty" 1044403200 26220 3701aebf80ccdef248c0c20dd062fea9 ""
   "C:/Users/micae/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/micae/AppData/Local/Programs/MiKTeX/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
   "C:/Users/micae/AppData/Local/Programs/MiKTeX/tex/latex/xurl/xurl.sty" 1641733940 4675 e4b8c405820368c2dfb03526e16d725a ""
   "CAPA.pdf" 1797906805 3954942 97ac39ba6bf91ac8d941350c9c7014be ""
-  "c:/Users/micae/Downloads/DEA/main.tex" 1797906827 10843 6bef5f00374e0f351e07eed5639433b0 ""
+  "c:/Users/micae/Downloads/DEA/main.tex" 1797943314 13098 1c9f5a1eb17c956af2f11670a08e0cd5 ""
   "figures/aluminum-panel-after-machining-forming-treatment.jpg" 1797902731 102846 1abb48da39e842c7417ae868554c4e09 ""
   "figures/hatch_opened_1.png" 1797895036 6883271 54def5cee4c09427c1585fc325d135cd ""
   "figures/hatch_opened_2.png" 1797895903 9345801 bc26829d7fdcc180134b6421308746d7 ""
   "figures/ligas_refratariedade.png" 1797901630 99310 4f1447e67a37b96e7ea874ccf9df39fc ""
+  "figures/linkage-diferentes-configs-testadas.png" 1797940317 297325 625b9def2a4c7aefc9c4bc346f1f6f5e ""
   "figures/manufaturing_seq.jpg" 1797902673 14595 886a15a047048394f7f05619a4dbe124 ""
+  "figures/mecanismo_lado.png" 1797793956 480237 b1d202c9bb430f22f4777f69022faf83 ""
+  "figures/render_mecanismo.png" 1797942592 6147498 63a1e7a7eda2a20d1dcfe25d237d29f6 ""
   "figures/sketch_abertura_porta.png" 1797904326 947053 a4978595e82be26bd26d88c3890e9e66 ""
   "figures/sketch_bempodre.png" 1797906080 1606179 4fe2a28d8e2b0dc03a0023b9a99c8e31 ""
   "figures/sketch_corte.png" 1797904240 394286 b1732ff263fb524ea227cd67903d5c05 ""
   "figures/sketch_vista_explodida.png" 1797904161 1150864 eeb8fdc6a4d4d264ce9dc76d38b671ca ""
   "figures/spaceua.png" 1797888390 14896 631433d85a5bc92fd64807073868e8f8 ""
-  "main.aux" 1797906848 3738 0851afdf6b53d6a423fd502478d6a350 "pdflatex"
-  "main.out" 1797906848 633 5ca6dab9d13801a52a264e2a662df454 "pdflatex"
-  "main.tex" 1797906827 10843 6bef5f00374e0f351e07eed5639433b0 ""
-  "web.aux" 1797906848 538 2eb65f3ccad8ea256a2878341cd0685c "pdflatex"
-  "web.bbl" 1797904559 2687 3a46bc45542822f7141774e93bc22d6a "cusdep aux bbl web"
+  "main.aux" 1797943419 5010 22cfcb233ba793c3f4ab9737f6b75492 "pdflatex"
+  "main.out" 1797943419 633 228a795e7f3d81f2aaa01728860290cb "pdflatex"
+  "main.tex" 1797943314 13098 1c9f5a1eb17c956af2f11670a08e0cd5 ""
+  "web.aux" 1797943419 598 7f45a746f87e7c3e8639d1c0a298a4f2 "pdflatex"
+  "web.bbl" 1797943210 2965 8d2a0b541b70948871ce44d45a8e7c87 "cusdep aux bbl web"
   (generated)
   "main.aux"
   "main.log"

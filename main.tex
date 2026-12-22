@@ -50,6 +50,7 @@
 
 \definecolor{EngNavy}{HTML}{1E293B}
 \definecolor{EngLight}{HTML}{F8FAFC}
+\usepackage{wrapfig}
 
 
 % Forçar o minted a carregar os tokens de coloração do Python
@@ -119,113 +120,26 @@ estrutural, estanquidade e resistência às solicitações mecânicas e ambienta
 a que é submetida em operação[1].
 
 
+
 \chapter*{Memória Descritiva}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{figures/hatch_opened_1.png}~\label{fig:hatch_opened_1}
-  \caption{Render da porta da cápsula.}
-\end{figure}
-
-\chapter*{Sketches de conceitos para o design da cápsula}
-
-\begin{figure}[H]
-  \begin{subfigure}{0.5\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/sketch_corte.png}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}{0.46\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/sketch_bempodre.png}
-  \end{subfigure}
-\end{figure}
-
-
-
-\begin{comment}
-\begin{figure}[H]
-  \begin{subfigure}{0.5\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/FST13_accumulator_cooling_system.png}
-    \caption{}
-  \end{subfigure}
-  \hfill
-  \begin{subfigure}{0.46\textwidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/FST13_CpT_streamines.png}
-    \caption{}
-  \end{subfigure}
-  \caption{(a) Sistema atmosférico de arrefecimento do acumulador. (b)
-  Streamlines do caudal que entra nos canais, coloridas por CpT. FST13}\label{fig:fst13-streamlines}
-\end{figure}
-\end{comment}
-
-\chapter*{Escolhas de Design}
-
-O exterior da cápsula é integralmente reforçado com uma Hex-Grid. Algumas das
-vantagens da utilização destas formas comparativamente à \textit{isogrid} e/ou
-\textit{orthogrid}:
-
-\begin{itemize}
-  \item Ângulos de 120º que permitem diminuir a concentração local de tensões,
-  através de uma distribuição uniforme das cargas/pressões
-  \item Facilidade e rapidez de fresagem: menos \enquote{buracos} e ângulos
-  internos mais largos
-\end{itemize}
-
-Tendo por base o \textit{Isogrid Design Handbook} de Meyer et al. (1973)
-\citeweb{meyer1973isogrid}, aplicamos as mesmas recomendações para a Hex-Grid:
-
-\begin{itemize}
-  \item Espessura da parede (t): 40 mm
-  \item Lado dos Hexágonos (a): 160 mm
-  \item Espessura das nervuras (b): 10 mm
-  \item Altura das nervuras (d): 16 mm 
-  \item Raios Internos: 5 mm
-\end{itemize}
-
-As grids foram geradas com recurso ao SWSWPLUGINS SUITE
-\citeweb{lange2026swplugins}, um plugin externo com várias ferramentas de
-manipulação de superfícies. Através da ferramenta Pattern Mapper, projeta e
-mapeia automaticamente um padrão 2D (como uma grelha hexagonal) diretamente
-sobre as faces curvas ou cilíndricas selecionadas, adaptando a geometria e o
-espaçamento ao longo da superfície sem distorcer o padrão.
-
-\section{Mecanismo da Porta}
-
-A cápsula incorpora uma porta que abre para o exterior, para cima. A dobradiça
-da porta da cápsula é um mecanismo de 4 barras. A forma das barras em
-\enquote{Swan Neck} permite instalar o mecanismo sem que este interfira com a
-parede da cápsula.
-
-\begin{figure}
-  \centering
-  \includegraphics[width=0.8\linewidth]{figures/sketch_abertura_porta.png}~\label{fig:sketch_abertura_porta}
-  \caption{Esboço da abertura da porta da cápsula.}
-\end{figure}  
-
-\begin{figure}
-  \centering
-  \includegraphics[width=0.8\linewidth]{figures/hatch_opened_2.png}~\label{fig:hatch_opened_2}
-  \caption{Dobradiça da porta da cápsula.}
-\end{figure}
-
-
-
-\chapter*{Produção e Métodos de Fabrico}
 
 \section{Escolha do Material}
 
-Foram escolhidas duas ligas de alumínio avançadas, Al-Li 2050-T84 e Al-Li
+Foram analisadas duas ligas de alumínio avançadas, Al-Li 2050-T84 e Al-Li
 2195-T8 para a construção da cápsula. Algumas das suas características são
 apresentadas na Tabela~\ref{tab:comparacao_ligas_transposta}. Estas ligas são de
 topo de linha, com elevada resistência mecânica e tenacidade à fratura,
 densidade baixa, resistência à corrosão, refratariedade (capacidade de manter as
-propriedades mecânicas durante e após a exposição a temperaturas extremas). O
-tratamento térmico T84 da liga 2050 permite melhorar a resistência mecânica do
-material, bem como remover parte das tensões residuais induzidas durante a
-conformação e maquinação.
+propriedades mecânicas durante e após a exposição a temperaturas extremas). Os
+tratamentos térmicos permitem melhorar a resistência mecânica do material, bem
+como remover parte das tensões residuais induzidas durante a conformação e
+maquinação. A liga 2195 tem tendência a apresentar um comportamento anisotrópico
+a pressões elevadas e é mais propícia a apresentar fraturas ao nível granular.
+Estas características limitam a sua utilização a espessuras inferiores às
+utilizadas na 2050. De forma a simplificar a manufatura, decidiu-se optar pela
+utilização da liga Al-Li 2050-T84, uma vez que é aplicável às várias componentes
+da cápsula.
+
 
 \begin{table}[htbp]
   \centering
@@ -261,14 +175,156 @@ liga 2050 demonstra alta conformabilidade, e é adequada a processos de fresagem
 As vários elementos da cápsula são unidos por soldadura. No passado, os métodos
 utilizados usavam gás inerte de magnésio (MIG welding) ou tungsténio (TIG
 welding). Nestes métodos era adicionado uma fração adicional considerável de
-peso à estrutura. A soldadura por Friction Stir Welding (FSW) permite diminuir a
-fração de peso adicionada à estrutura.~\citeweb{niedzinski2019evolution}.
+peso à estrutura. A soldadura por Friction Stir Welding (FSW), a ser utilizada
+na ligação dos componentes da cápsula (Fig.~\ref{fig:sketch_vista_explodida}) é
+um método de soldadura mais recente que permite diminuir a fração de peso
+adicionada à estrutura.~\citeweb{niedzinski2019evolution}.
 
 \begin{figure}
   \centering
   \includegraphics[width=0.6\linewidth]{figures/sketch_vista_explodida.png}~\label{fig:sketch_vista_explodida}
   \caption{Vista explodida da cápsula.}
 \end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/hatch_opened_1.png}~\label{fig:hatch_opened_1}
+  \caption{Render da porta da cápsula.}
+\end{figure}
+
+
+O exterior da cápsula é integralmente reforçado com uma Hex-Grid. Algumas das
+vantagens da utilização destas formas comparativamente à \textit{isogrid} e/ou
+\textit{orthogrid}:
+
+\begin{itemize}
+  \item Ângulos de 120º que permitem diminuir a concentração local de tensões,
+  através de uma distribuição uniforme das cargas/pressões
+  \item Facilidade e rapidez de fresagem: menos \enquote{buracos} e ângulos
+  internos mais largos
+\end{itemize}
+
+Tendo por base o \textit{Isogrid Design Handbook} de Meyer et al. (1973)
+\citeweb{meyer1973isogrid}, aplicamos as mesmas recomendações para a Hex-Grid:
+
+\begin{itemize}
+  \item Espessura da parede (t): 40 mm
+  \item Lado dos Hexágonos (a): 160 mm
+  \item Espessura das nervuras (b): 10 mm
+  \item Altura das nervuras (d): 16 mm 
+  \item Raios Internos: 5 mm
+\end{itemize}
+
+As grids foram geradas com recurso ao SWSWPLUGINS SUITE
+\citeweb{lange2026swplugins}, um plugin externo com várias ferramentas de
+manipulação de superfícies. Através da ferramenta Pattern Mapper, projeta e
+mapeia automaticamente um padrão 2D (como uma grelha hexagonal) diretamente
+sobre as faces curvas ou cilíndricas selecionadas, adaptando a geometria e o
+espaçamento ao longo da superfície sem distorcer o padrão.
+
+\section{Mecanismo da Porta}
+
+A cápsula incorpora uma porta que abre para o exterior, para cima. A dobradiça
+da porta da cápsula é um mecanismo de 4 barras, constituindo um mecanismo
+simplificado. A particularidade na forma das barras em \enquote{Swan Neck}
+permite instalar o mecanismo sem que este interfira com a parede da cápsula.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/render_mecanismo.png}
+  \caption{Render do sistema de dobradiça da porta da
+  cápsula.}\label{fig:canard_larger_highpressure_region}
+\end{figure}
+
+\begin{wrapfigure}{r}{0.32\textwidth}
+  \vspace{-10pt}
+  \centering
+  \includegraphics[width=\linewidth]{figures/mecanismo_lado.png}
+  \caption{Mecanismo da porta da cápsula, com abertura
+  lateral.}~\label{fig:mecanismo_lado}
+  \vspace{-10pt}
+\end{wrapfigure}
+
+O primeiro design do mecanismo da porta foi idealizado para ser utilizado na
+lateral, de forma a que a porta abrisse lateralmente. No entanto, a proximidade
+da porta com as janelas dificultaram a fixação do suporte do mecanismo á parede.
+
+A posição dos pivots do mecanismo foi pré-ajustada através de um estudo do
+mecanismo simplificado, levado a cabo no Linkage \citeweb{rector2026linkage}.
+Este teve como principal objetivo determinar a posição dos pivots de forma a que
+a trajetória desenvolvida pelo mecanismo fosse a mais próxima possível de uma
+trajetória circular, como pretendido. 
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/linkage-diferentes-configs-testadas.png}~\label{fig:linkage-diferentes-configs-testadas}
+  \caption{Diferentes configurações testadas no Linkage.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/sketch_abertura_porta.png}~\label{fig:sketch_abertura_porta}
+  \caption{Esboço da abertura da porta da cápsula.}
+\end{figure}  
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/hatch_opened_2.png}~\label{fig:sketch_mecanismo_porta}
+  \caption{Esboço das posições do mecanismo fechado e aberto da porta da cápsula.}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/hatch_opened_2.png}~\label{fig:hatch_opened_2}
+  \caption{Dobradiça da porta da cápsula.}
+\end{figure}
+
+
+
+\chapter*{Sketches de conceitos para o design da cápsula}
+
+\begin{figure}[H]
+  \begin{subfigure}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/sketch_corte.png}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.46\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/sketch_bempodre.png}
+  \end{subfigure}
+\end{figure}
+
+
+
+\begin{comment}
+\begin{figure}[H]
+  \begin{subfigure}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/FST13_accumulator_cooling_system.png}
+    \caption{}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}{0.46\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/FST13_CpT_streamines.png}
+    \caption{}
+  \end{subfigure}
+  \caption{(a) Sistema atmosférico de arrefecimento do acumulador. (b)
+  Streamlines do caudal que entra nos canais, coloridas por CpT. FST13}\label{fig:fst13-streamlines}
+\end{figure}
+\end{comment}
+
+
+\chapter*{Escolhas de Design}
+
+
+
+
+
+\chapter*{Produção e Métodos de Fabrico}
+
+
 
 % --- Parte 2: Webgrafia (Sites) ---
 \clearpage
