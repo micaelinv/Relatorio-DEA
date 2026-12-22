@@ -21,50 +21,43 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
-\bibitem{uminho2025cfd-driven-design}
+\bibitem{meyer1973isogrid}
 \BIBentryALTinterwordspacing
-F.~Vaz, J.~Silva, V.~Monteiro, and F.~Brito. (2025, 08) Cfd-driven design of an
-  air cooling system for lithium-ion battery packs in a formula student car.
-  [Online]. Available: \url{https://www.mdpi.com/1996-1073/18/20/5436}
+R.~R. Meyer and J.~I. Harwood, O. P. e~Orlando, ``Isogrid design handbook,''
+  McDonnell Douglas Astronautics Company, Tech. Rep. NASA-CR-124075,
+  MDC-G4295A, Feb. 1973. [Online]. Available:
+  \url{https://ntrs.nasa.gov/citations/19730011184}
 \BIBentrySTDinterwordspacing
 
-\bibitem{lohawala2025design}
+\bibitem{lange2026swplugins}
 \BIBentryALTinterwordspacing
-S.~Lohawala, ``Design of an {FSAE} cooling system for electric in-hub motors,''
-  05 2025, supervised by Amos Winter; S.B. in Mechanical Engineering. [Online].
-  Available:
-  \url{https://dspace.mit.edu/entities/publication/b40d9952-313c-44eb-835b-aeaf03296889}
+M.~Lange, ``{SWPlugins Suite: Parametric NURBS Patterns and Surfaces in
+  SOLIDWORKS},'' Lange Industrial Design, 2026. [Online]. Available:
+  \url{https://www.swplugins.com/}
 \BIBentrySTDinterwordspacing
 
-\bibitem{derinaldis2025cooling}
+\bibitem{niedzinski2019evolution}
 \BIBentryALTinterwordspacing
-S.~{De Rinaldis}, ``Cooling system of an electric formula student car,''
-  Master's thesis, Politecnico di Milano, 12 2025, supervised by Paolo Schito.
+M.~Niedzinski, ``The evolution of constellium al-li alloys for space launch and
+  crew module applications,'' \emph{Light Metal Age Magazine}, Feb. 2019.
   [Online]. Available:
-  \url{https://www.politesi.polimi.it/retrieve/921f2423-e3bd-4add-83d7-31cb0a89fb14/2025_12_DeRinaldis.pdf}
+  \url{https://www.lightmetalage.com/news/industry-news/aerospace/article-the-evolution-of-constellium-al-li-alloys-for-space-launch-and-crew-module-applications/}
 \BIBentrySTDinterwordspacing
 
-\bibitem{castrillo2018design}
-\BIBentryALTinterwordspacing
-L.~A.~C. Jiménez, ``Design of a cooling system of an electric formula student
-  car,'' 10 2018, supervised by Alfredo Guardo Zabaleta. [Online]. Available:
-  \url{https://upcommons.upc.edu/server/api/core/bitstreams/4ccb65f8-2f52-4def-b95b-42ce491e651f/content}
-\BIBentrySTDinterwordspacing
+\bibitem{fsg2025rules}
+{Formula Student Germany}, ``Formula student rules 2025,''
+  \url{https://www.formulastudent.de/fsg/rules}, 2025, accessed: 2026-02-25.
+  Technical and Sporting Regulations for Formula Student Competitions.
 
-\bibitem{ramalho2022keeping}
-\BIBentryALTinterwordspacing
-R.~Ramalho. (2022, 11) Keeping it cool while on track. Case study on FST Lisboa
-  battery cooling system sponsored by Murata. [Online]. Available:
-  \url{https://www.wevolver.com/article/keeping-it-cool-while-on-track}
-\BIBentrySTDinterwordspacing
+\bibitem{heyne2024orion}
+J.~Heyne, A.~Larson, R.~Dardar, L.~Lininger, E.~Siracki, and B.~Emmett,
+  ``Design and test of the orion crew module launch abort system hatch,'' in
+  \emph{Proc. 47th Aerospace Mechanisms Symposium}, 2024, pp. 369--382.
 
-\bibitem{uporto_160113_dissertation}
+\bibitem{us10767404b2}
 \BIBentryALTinterwordspacing
-P.~M.~S. Ramos, ``Thermal management of the battery pack in electric
-  vehicles,'' Master's thesis, Faculdade de Engenharia da Universidade do
-  Porto, 07 2024, repositório Aberto da Universidade do Porto (Handle:
-  10216/160113). [Online]. Available:
-  \url{https://repositorio-aberto.up.pt/bitstream/10216/160113/2/680453.pdf}
+{United States Patent}, ``Four-bar linkage hinge,'' 2020, patent US10767404B2.
+  [Online]. Available: \url{https://patents.google.com/patent/US10767404B2/en}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}
